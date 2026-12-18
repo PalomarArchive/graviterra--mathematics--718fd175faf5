@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Universal reconstruction of finite systems of reversible moves"
+  description: >-
+    Common-return counts determine a system of labelled partial bijections up
+    to one relabelling of the states. We prove all three sufficient bounds
+    in Theorem 1. In particular, for n at most 8,597 it suffices to compare
+    all lists of up to five signed words, each shorter than 2n².
+  authors: ["Michael Reale"]
+  responsible_maintainers: ["Michael Reale"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.GR"]
+  msc2020: ["05C60", "05E18", "20B05"]
+
+sources:
+  - title: "Universal reconstruction of finite systems of reversible moves"
+    authors: ["Michael Reale"]
+    id: "https://github.com/graviterra/mathematics/blob/7dc112efbf8ace1cc6a43fca3253d71e97771c45/preprints/reversible-reconstruction/2026-12-16/README.md#2-the-reconstruction-theorem"
+    type: "research manuscript"
+    location: "Section 2, Theorem 1, 16 December 2026"
+    relationship: "formalizes"
+    note: >-
+      Graviterra research manuscript. The 18 December edition identifies
+      the director and the role of ChatGPT Astra. The theorem is unchanged.
+    license: "CC-BY-4.0"
+
+related_formalizations:
+  - id: "https://github.com/graviterra/mathematics/tree/7dc112efbf8ace1cc6a43fca3253d71e97771c45/preprints/reversible-reconstruction/2026-12-16/lean"
+    relationship: "adapts"
+    note: >-
+      Focused port of the original TetraStereo development from Lean 4.28.0 to
+      4.37.1. The independent statement and the bridge to the original
+      definitions were added for this edition.
+
+status:
+  scope: >-
+    Theorem 1, including the exponential, factorial–Chebyshev and five-word
+    bounds. The comparator targets exclude the real optimization theorem,
+    the asymptotic estimate, examples, application to rings and cost results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Graviterra.Reversible.reconstruction
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: Graviterra.Reversible.five_bounded
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["ChatGPT Astra"]
+      framework: "ChatGPT"
+      tool_setup: "Mathematical search and original Lean formalization."
+      prompting_notes: "Research directed by Michael Reale, Ph.D., at Graviterra."
+    - method: agent
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: >-
+        Isolated the relevant proof dependencies, ported them to Lean 4.37.1,
+        wrote the self-contained challenge and proved the bridge to the
+        existing development. Checked the Lean build and Comparator exports.
+      prompting_notes: "Prepare the reversible reconstruction proof for Palomar."
+  spend_usd: "not tracked"
+  notes: >-
+    Michael Reale, Ph.D., directs the research and maintains this project
+    at Graviterra. ChatGPT Astra performed the mathematical search and
+    formalization. The human project attribution reflects direction and
+    responsibility for the work.
+
+fidelity:
+  divergences: >-
+    Each population is indexed by the same finite type after choosing
+    labellings. The formal theorem also covers an empty population. The
+    paper assumes at least one state. Neither version requires a finite
+    alphabet. A single relabelling must work for every name and direction.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    The statement and implementation were compared with Theorem 1 by AI
+    agents. Local kernel checks establish the formal claims. No independent
+    human review or registry approval is claimed.
+
+alignment:
+  namespace: "Graviterra.Reversible"
+  statements:
+    - source: "Theorem 1, all three alternatives"
+      lean: "Graviterra.Reversible.reconstruction"
+      module: "Solution"
+      status: "proved"
+      note: "The Chebyshev recurrence is matched to the internal pair recurrence."
+    - source: "Theorem 1, k = 5 and n ≤ 8,597"
+      lean: "Graviterra.Reversible.five_bounded"
+      module: "Solution"
+      status: "proved"
+      note: "Five limits the number of words in each test, with all tests quantified."
+
+acknowledgements: "Graviterra, the Lean community and the Mathlib contributors."
