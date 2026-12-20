@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The maximum volume of maximal hollow lattice polytopes"
+  description: >-
+    We prove Averkov’s Conjecture 8. In each positive dimension d, consider
+    full-dimensional lattice polytopes with no interior lattice points that
+    are maximal under inclusion among such polytopes. Their largest ordinary
+    volume is (s_d − 1)² / d!, where s₁ = 2 and each subsequent Sylvester
+    number is one plus the product of its predecessors. The simplex with
+    vertices at the origin and at the coordinate intercepts s₁, …, s_{d−1},
+    s_d − 1 attains this bound. Every maximizer is its image under an affine
+    automorphism of the integer lattice.
+  authors: ["Michael Reale"]
+  responsible_maintainers: ["Michael Reale"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52B20", "52C07"]
+
+sources:
+  - title: "The maximum volume of maximal hollow lattice polytopes"
+    authors: ["Michael Reale"]
+    type: paper
+    id: "https://github.com/graviterra/mathematics/blob/64094b639793a23cb2729bcf1cbdc7b2079a63d1/preprints/averkov/2026-12-20/Averkov.pdf"
+    location: "Graviterra manuscript, Section 1, Theorem 1, December 2026"
+    relationship: formalizes
+    note: >-
+      The original Lean development and the companion manuscript were
+      developed together. This port targets the maximum and its equality
+      case. The manuscript discusses additional results outside this target.
+  - title: "Local optimality of Zaks-Perles-Wills simplices"
+    authors: ["Gennadiy Averkov"]
+    id: "https://arxiv.org/abs/1803.04852"
+    type: paper
+    location: "Preprint, pp. 1–2 and Section 4, Conjecture 8 on p. 10"
+    relationship: background
+    note: >-
+      Source of the question, the candidate simplex and the meaning of
+      maximality. Averkov records the known cases in dimensions two and three.
+  - title: "Proof of the Zaks–Perles–Wills volume conjecture"
+    authors: ["Feihu Liu", "Jinlong Tang", "Sihao Tao", "Zihao Zhang"]
+    id: "https://tygerliu.github.io/pub/ZPW-Volume-Conjecture.pdf"
+    type: paper
+    location: "20 November 2026 manuscript, Sections 2–6"
+    relationship: adapts
+    note: >-
+      We adapt projection, chord and determinant estimates from the case
+      with a positive number of interior lattice points. Their induction
+      needs a fibre with an interior lattice point. Our hollow case uses
+      successive projections with control of affine first moments instead.
+      The needed estimates are proved within the development.
+  - title: "Maximal lattice-free polyhedra: finiteness and an explicit description in dimension three"
+    authors: ["Gennadiy Averkov", "Christian Wagner", "Robert Weismantel"]
+    id: "https://arxiv.org/abs/1010.1077"
+    type: paper
+    location: "Preprint, Remark 3.10"
+    relationship: background
+    note: "The intercepts of the extremal simplex come from the construction at unit spacing."
+  - title: "Inequalities for the lattice width of lattice-free convex sets in the plane"
+    authors: ["Gennadiy Averkov", "Christian Wagner"]
+    id: "https://arxiv.org/abs/1003.4365"
+    type: paper
+    relationship: background
+    note: "The proof derives the required planar width estimate directly."
+  - title: "Variation of log canonical thresholds in linear systems"
+    authors: ["Florin Ambro"]
+    id: "https://arxiv.org/abs/1411.2770"
+    type: paper
+    location: "Preprint, Theorem 4.7"
+    relationship: background
+    note: "The equality argument recovers the relevant simplex weights by finite counting."
+
+related_formalizations:
+  - id: "https://github.com/graviterra/mathematics/tree/64094b639793a23cb2729bcf1cbdc7b2079a63d1/preprints/averkov/2026-12-20/lean"
+    relationship: adapts
+    note: >-
+      Graviterra’s original Lean 4.28.0 development and replay records.
+      This branch ports the dependencies of TetraStereo.HollowLiteral
+      to Lean 4.37.1 and provides a separate statement for Comparator.
+
+status:
+  scope: >-
+    One theorem in every positive dimension. It proves attainment, ordinary
+    volume, the universal bound and equality up to an affine lattice
+    automorphism. The separate sharp projection theorem, the application to
+    reverse Chvátal–Gomory rank and the full positive-count theorem of Liu
+    and coauthors are outside this target.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: AverkovLiteral.conjecture_eight
+      file: TetraStereo/HollowLiteral.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["ChatGPT Astra"]
+      framework: "ChatGPT"
+      tool_setup: "Mathematical search, proof development, original Lean formalization and manuscript drafting."
+      prompting_notes: "Michael Reale directed the investigation of the hollow case at Graviterra."
+    - method: agent
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: "Internal review, verification materials, Lean 4.37.1 port and preparation of the Palomar project."
+      prompting_notes: "Check the statement against Averkov’s conjecture and isolate the main theorem for comparison."
+  notes: >-
+    Michael Reale directed the research and maintains the formalization at
+    Graviterra. The human attribution records that responsibility. AI agents
+    carried out the proof search and wrote the Lean code.
+
+fidelity:
+  divergences: >-
+    In Lean, k indexes d = k + 1 and sylvester k is s_d. The number of
+    interior lattice points is always zero. A coordinate permutation places
+    the last intercept first. The theorem uses ordinary Lebesgue volume,
+    so its bound is the normalized volume divided by d!. Maximality compares
+    hollow lattice polytopes, and the affine map in the equality case sends
+    the entire integer lattice onto itself. No Fine interior hypothesis is used.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Michael Reale reviewed the main ideas, prior literature and relevance to the mathematical community.
+    AI agents compared the original statement with Conjecture 8 and
+    challenged the mathematical argument and its sources. The Lean 4.28.0
+    project underwent a clean build from pinned package sources and kernel
+    replay. The Lean 4.37.1 port passed local comparison of the theorem and
+    its axioms, and replay by Lean, NanoDa and con-ron using the pinned
+    Mathlib cache. No independent human peer review or historical priority
+    is claimed.
