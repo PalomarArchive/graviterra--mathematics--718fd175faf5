@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An exponential separation between two and three rounds of single-qubit measurements"
+  description: >-
+    For every positive n and every finite bipartite graph with n disjoint
+    six-cycles alternating in a common perfect matching, we exhibit a pair
+    of orthogonal real singlets. For one absolute constant 0 < η < 1,
+    two rounds of finite one-qubit measurements on a single copy yield
+    outcome laws at total variation distance at most ηⁿ. With at most two
+    rounds per copy, success at least 2/3 under equal priors requires at
+    least η⁻ⁿ/3 copies in expectation under either hypothesis. On the same
+    pair, three rounds of projective measurements on just one copy attain
+    success at least (3 + (3/5)ⁿ)/4. The tests have finite decision trees,
+    finish each copy before starting the next and measure each site at most
+    once. A connected family realizes n = 7h on 50h spins.
+  authors: ["Michael Reale"]
+  responsible_maintainers: ["Michael Reale"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["quant-ph", "math.IT"]
+  msc2020: ["81P45", "81P15"]
+
+sources:
+  - title: "An exponential separation between two and three rounds of single-qubit measurements"
+    authors: ["Michael Reale"]
+    id: "https://hexagonmath.org/2612.04507v1"
+    type: paper
+    location: "Hexagon 2612.04507v1, Theorem 1 and Corollaries 2 and 3"
+    relationship: formalizes
+    note: >-
+      The primary mathematical source. The paper and the original Lean
+      entry file combine the two measurement bounds on a single pair.
+      This project gives the result an independent statement for comparison.
+  - title: "How many phases can a benzenoid hide? Clar covers and the cost of reading a quantum state"
+    authors: ["Graviterra"]
+    id: "https://github.com/graviterra/mathematics/blob/5e1db69080b609241215581f1b8e5a8196c648fb/preprints/clar-readout/2026-12-18/manuscript.pdf"
+    type: paper
+    location: "Expanded preprint, 18 December 2026, Sections 7 and 11"
+    relationship: adapts
+    note: >-
+      Earlier account of the construction, graph family and measurement
+      arguments in a larger study of Clar covers. The Hexagon paper is
+      the focused treatment of this part of the same research.
+  - title: "Local distinguishability of multipartite orthogonal quantum states"
+    authors: ["J. Walgate", "A. J. Short", "L. Hardy", "V. Vedral"]
+    id: "https://doi.org/10.1103/PhysRevLett.85.4972"
+    type: paper
+    relationship: background
+    note: "Local discrimination when the number of successive choices is unrestricted."
+  - title: "Few single-qubit measurements suffice to certify any quantum state"
+    authors: ["M. Gupta", "W. He", "R. O'Donnell"]
+    id: "https://doi.org/10.1145/3798129.3800726"
+    type: paper
+    relationship: background
+    note: "Certification with restrictions on the number of adaptively measured qubits."
+
+related_formalizations:
+  - id: "https://github.com/graviterra/mathematics/tree/3b516fcf89dd4256cd18ffbfb098e1f178f4e456/preprints/quantum-rounds/2026-12-19"
+    relationship: adapts
+    note: >-
+      The earlier 451-module Lean 4.28.0 proof and its verification guide.
+      This branch ports the development to Lean 4.37.1 and makes the
+      uniform rate explicit as an existential quantifier in the statement.
+
+status:
+  scope: >-
+    One theorem combines the explicit sign pair, the existential form of
+    the separation, the cost of accepting the target and rejecting its
+    rival, and the connected graph family. The decision model uses
+    fresh copies, finite randomization, finite outcome sets and no
+    interleaving between copies. The optimal rate is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: TetraStereo.Clar.Hidden.Paper.round_separation
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["ChatGPT Astra"]
+      framework: "ChatGPT"
+      tool_setup: "Original mathematical search and Lean formalization."
+      prompting_notes: "Michael Reale directed the quantum measurement research at Graviterra."
+    - method: agent
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: >-
+        Drafting the focused preprint, combining the bounds in Lean, proving
+        the certification consequence, checking polynomial identities,
+        porting the code and preparing the independent statement.
+      prompting_notes: "Check both round bounds for the same pair. Review the proof and its relationship to earlier work."
+  notes: >-
+    Michael Reale directed the research and maintains the project at
+    Graviterra. AI systems performed the mathematical search, formalization,
+    manuscript drafting and internal adversarial reviews.
+
+fidelity:
+  divergences: >-
+    States are complex coordinate arrays on Boolean strings with a
+    realness constraint. The input graph has two finite parts indexed by
+    the same type. Alternation is expressed by two matchings with marked
+    triples on one side. A larger common finite outcome alphabet allows
+    zero padding. The rate is uniform over the graphs and protocols and
+    comes from a compactness proof. There is no numerical estimate of
+    the optimal rate, no allowance for arbitrary interleaving or joint
+    operations on multiple spins, and no experimental claim.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Michael Reale reviewed the main ideas, literature and relevance to
+    the community. AI agents reviewed the mathematical argument, compared
+    prior work and checked the formal statements. The original 4.28.0
+    build reused 450 cached project modules, compiled the final entry
+    module and underwent a separate kernel replay of the 451 modules.
+    No independent human peer review or historical priority is claimed.
