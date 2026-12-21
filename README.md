@@ -2,7 +2,7 @@
 
 **[Michael Reale](https://orcid.org/0009-0003-7377-4541) · Graviterra, California, USA**
 
-[Manuscript](https://github.com/graviterra/mathematics/blob/64094b639793a23cb2729bcf1cbdc7b2079a63d1/preprints/averkov/2026-12-20/Averkov.pdf) · [Original Lean development](https://github.com/graviterra/mathematics/tree/64094b639793a23cb2729bcf1cbdc7b2079a63d1/preprints/averkov/2026-12-20/lean) · [Statement](Challenge.lean) · [Proof entry point](Solution.lean) · [Comparator configuration](comparator.json) · [Provenance and AI use](formalization.yaml)
+[Hexagon preprint](https://hexagonmath.org/2612.05094v1) · [Manuscript](https://github.com/graviterra/mathematics/blob/64094b639793a23cb2729bcf1cbdc7b2079a63d1/preprints/averkov/2026-12-20/Averkov.pdf) · [Original Lean development](https://github.com/graviterra/mathematics/tree/64094b639793a23cb2729bcf1cbdc7b2079a63d1/preprints/averkov/2026-12-20/lean) · [Statement](Challenge.lean) · [Proof entry point](Solution.lean) · [Comparator configuration](comparator-averkov.json) · [Provenance and AI use](formalization.yaml)
 
 A lattice polytope is **hollow** if its interior contains no lattice point. A box of height one can stretch arbitrarily far in the other directions and stay hollow. What happens if the polytope cannot be enlarged to any other hollow lattice polytope?
 
@@ -50,7 +50,7 @@ This project targets Theorem 1 of the companion Graviterra manuscript. The separ
 
 The earlier Lean 4.28.0 archive underwent a clean build from pinned package sources and a fresh kernel replay. The original run started from the installed Lean distribution and checked 140 local modules in the combined environment. The link to its pinned public edition is recorded under `related_formalizations` in [formalization.yaml](formalization.yaml).
 
-This focused port uses [Lean 4.37.1](lean-toolchain) and [pinned Mathlib dependencies](lake-manifest.json). Its verification is separate. To reproduce the comparison, follow [Palomar’s verification procedure](https://github.com/PalomarRegistry/PalomarTemplate/blob/main/scripts/verify-comparator.sh) from the project root using [comparator.json](comparator.json). The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+This focused port uses [Lean 4.37.1](lean-toolchain) and [pinned Mathlib dependencies](lake-manifest.json). Its verification is separate. To reproduce the comparison, follow [Palomar’s verification procedure](https://github.com/PalomarRegistry/PalomarTemplate/blob/main/scripts/verify-comparator.sh) from the project root. In a local copy of the template script, replace the input filename `comparator.json` with [comparator-averkov.json](comparator-averkov.json). The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 Michael Reale reviewed the main ideas, literature and relevance to the mathematical community. He directed the research and maintains the project at [Graviterra](https://github.com/graviterra). ChatGPT Astra developed the mathematical argument, wrote the original Lean proofs and drafted the manuscript. Codex agents conducted internal reviews, prepared verification materials and worked on this port. No independent human peer review is claimed.
 

@@ -94,7 +94,7 @@ status:
   main_results:
     - declaration: AverkovLiteral.conjecture_eight
       file: TetraStereo/HollowLiteral.lean
-      comparator_config: comparator.json
+      comparator_config: comparator-averkov.json
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
