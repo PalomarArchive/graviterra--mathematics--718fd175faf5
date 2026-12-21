@@ -78,7 +78,7 @@ status:
   main_results:
     - declaration: TetraStereo.Clar.Hidden.Paper.round_separation
       file: Solution.lean
-      comparator_config: comparator.json
+      comparator_config: comparator-quantum.json
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
