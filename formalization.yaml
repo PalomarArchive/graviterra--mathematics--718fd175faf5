@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Generic independence of squared edge extensions on every connected simple graph"
+  description: >-
+    Fix a finite connected simple graph and arbitrary positive vertex masses.
+    Form its mass-weighted stiffness matrix with one variable weight per edge.
+    Outside a proper algebraic set of weights, the vectors of squared modal
+    extensions of the edges have linearly independent outer products. This
+    holds simultaneously for all internal orthonormal eigenbases. We obtain
+    a polynomial test nonzero at positive weights and prove independence
+    first for the outer products of columns of quadratic readings of the
+    stiffness powers from zero through the number of vertices. The same test
+    works for every finite eigenfamily that reconstructs each edge vector
+    by its dot-product coefficients. The modes come from the graph itself.
+  authors: ["Michael Reale"]
+  responsible_maintainers: ["Michael Reale"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.SP"]
+  msc2020: ["05C50", "15A18"]
+
+sources:
+  - title: "Mechanical refocusing and the forces a ring can hide"
+    authors: ["Michael Reale"]
+    type: paper
+    id: "M. Reale, Graviterra research preprint, 22 December 2026"
+    location: "Theorem E5a, generic graph rank and its proof on pages 48–50"
+    relationship: formalizes
+    note: >-
+      The paper and original Lean development were produced together.
+      The comparison covers the generic algebraic rank assertion in E5a.
+
+related_formalizations:
+  - id: "urn:sha256:65818c5619af82bfc973d22d5ed812ceb029dff66aca706e13bc8f010111813e"
+    relationship: adapts
+    note: >-
+      Graviterra's refocusing-rigidity.zip, Lean 4.28.0, 22 December 2026.
+      This standalone port extracts the graph induction from the
+      RingRotorRefWitness modules and the incidence and spectral algebra
+      from RingRotorRefGraphNetwork and RingRotorRefModal modules.
+
+status:
+  scope: >-
+    Generic rank for all finite connected simple graphs at fixed positive
+    vertex masses, including a positive-weight witness and the implication
+    for every reconstructing eigenfamily.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Graviterra.Refocusing.graph_power_rank
+      file: TetraStereo/Rank.lean
+      comparator_config: comparator-refocusing.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["ChatGPT Astra"]
+      framework: "ChatGPT"
+      tool_setup: "Mathematical exploration, proof development, Lean formalization and manuscript preparation."
+      prompting_notes: "Michael Reale directed the investigation of mechanical refocusing at Graviterra."
+    - method: agent
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean port, independent statement, internal review and verification."
+      prompting_notes: "Isolate the graph result and check correspondence with the manuscript."
+  notes: >-
+    Michael Reale directed the research. AI agents developed the arguments,
+    wrote the Lean code and drafted the text.
+
+fidelity:
+  divergences: >-
+    The vertex scale is the reciprocal square root of the mass.
+    Connectivity uses functions constant along edges. The modal conclusion
+    allows any finite eigenfamily with the specified reconstruction identity.
+    An internal orthonormal eigenbasis satisfies that identity.
+    No simplicity of the spectrum is required. The assertion gives no
+    quantitative conditioning bound or prescribed return time.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Separate AI review inspected the graph induction, the statement and
+    the solution dependency boundary. Local Comparator checked the exported
+    statements and allowed axioms. The solution passed the Lean, NanoDa
+    and con-ron kernel checks. No independent human peer review is claimed.
