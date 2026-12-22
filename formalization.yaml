@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Information in one exact split Langevin position record"
+  description: >-
+    Which functions of the initial position and velocity can one recover
+    from an infinite sequence of exact positions, starting after the first
+    time step? For a nonuniform split Langevin scheme, retain the coordinates
+    of the position immediately before the first thermostat whose squared
+    exposures have divergent sum. Two launches induce equivalent record
+    laws exactly when these retained vectors agree. Otherwise their laws
+    are mutually singular. One measurable decoder works simultaneously for
+    all launches on a single bath event of probability one. This gives a
+    criterion for exact recovery of every measurable launch observable and
+    a classification of record laws for random initial conditions.
+  authors: ["Michael J Reale"]
+  responsible_maintainers: ["Michael J Reale"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "math.ST"]
+  msc2020: ["60G15", "62B15"]
+
+sources:
+  - title: "A statistical phase transition in split Langevin molecular dynamics"
+    authors: ["Michael J Reale", "ChatGPT Astra"]
+    type: paper
+    id: "https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/launch-transition.pdf"
+    location: "Graviterra preprint, 22 December 2026, Theorem 1.1"
+    relationship: adapts
+    note: >-
+      All clauses of the theorem on one exact position record, including
+      the final statement on initial distributions independent of the bath.
+      The preprint and earlier Lean development were prepared together.
+
+related_formalizations:
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitDecode.lean"
+    relationship: adapts
+    note: "Fixed-launch classification and a simultaneous decoder for all launches."
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitExact.lean"
+    relationship: adapts
+    note: "Theorem recoverable_iff characterizes recoverable measurable launch observables."
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitPopulation.lean"
+    relationship: adapts
+    note: "Theorem ensemble characterizes absolute continuity and mutual singularity of population laws."
+
+status:
+  scope: >-
+    Finite spatial dimension, deterministic step schedule, measurable
+    velocity increments and independent standard normal bath variables.
+    Only the position after each step is observed. The launch measure
+    and bath law enter the population record through their product.
+    For any two population measures, absolute continuity and mutual
+    singularity of their record laws are each equivalent to the same
+    relation on the laws of the retained vector.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: ExactLaunch.classification
+      file: Solution.lean
+      comparator_config: exact-launch.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["ChatGPT Astra"]
+      framework: "ChatGPT"
+      tool_setup: "Mathematical exploration, proofs, Lean formalization and manuscript preparation with collaborating agents."
+      prompting_notes: "Identify which initial data an exact molecular position record can retain."
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Port and composition of the proofs, independent statement, comparison setup and internal review."
+      prompting_notes: "Check all four claims in the exact-record theorem, including mixtures over launches."
+  spend_usd: "not tracked"
+  notes: >-
+    Michael J Reale directed this work at Graviterra. ChatGPT Astra
+    and collaborating AI agents developed the mathematical arguments,
+    drafted the manuscripts and wrote the Lean proofs. This Lean 4.37.1
+    project combines earlier Lean 4.28.0 results in one theorem.
+
+fidelity:
+  divergences: >-
+    The Lean schedule permits arbitrary real first drift lengths and
+    thermostat multipliers. The second drift length and each noise
+    scale must be nonzero. The paper uses positive lengths and scales
+    and nonnegative multipliers. At index n the Lean exposure equals
+    the paper's coefficient at n+1 times the initial second drift
+    length and the sign (−1)^n. The squared series therefore have
+    identical convergence criteria. Launch observables may take
+    values in any measurable space. The population statement extends
+    from probabilities to s-finite measures. No observation error or
+    inference from finite records is covered by this theorem.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    AI agents inspected the statement and the earlier proof dependencies.
+    The original Lean 4.28.0 modules underwent local kernel replay.
+    No independent human review or external approval is claimed.
