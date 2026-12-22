@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Conditional Poisson switching at the extremes of Brownian motion"
+  description: >-
+    Stop Brownian motion the first time its running maximum minus its
+    running minimum reaches a prescribed range. Mark the endpoint reached
+    at that instant. For 0 < c < d the number of switches in [c,d)
+    has a Poisson distribution of mean log(d/c), even conditional on
+    everything known at the first attainment of c. A measurable count
+    agrees with the size of the almost surely finite set of turns.
+    At each fixed positive range both endpoints are equally likely.
+    The probability that the marks at c and 2c differ is 3/8.
+  authors: ["Michael J Reale"]
+  responsible_maintainers: ["Michael J Reale"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60J65", "60G55", "60G40"]
+
+sources:
+  - title: "From Brownian turns to information profiles"
+    authors: ["Michael J Reale", "ChatGPT Astra"]
+    type: paper
+    id: "https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/switch-proofs.pdf"
+    location: "Graviterra proof supplement, 22 December 2026, Theorem 1.1 and Sections 1–2"
+    relationship: formalizes
+    note: "The supplement and the earlier Lean development were prepared together."
+  - title: "A statistical phase transition in split Langevin molecular dynamics"
+    authors: ["Michael J Reale", "ChatGPT Astra"]
+    type: paper
+    id: "https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/launch-transition.pdf"
+    location: "Graviterra preprint, 22 December 2026, Theorem 3.4"
+    relationship: background
+    note: "The Brownian range mark determines the limiting slope in the stated molecular model."
+  - title: "Brownian switching in split Langevin dynamics"
+    authors: ["Michael J Reale", "ChatGPT Astra"]
+    type: paper
+    id: "https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/brownian-switching.pdf"
+    location: "Graviterra companion preprint, 22 December 2026, Section 4"
+    relationship: background
+    note: "The companion studies local profiles near the switches in a molecular observation experiment."
+  - title: "Decomposing the Brownian path via the range process"
+    authors: ["Pierre Vallois"]
+    type: paper
+    id: "https://doi.org/10.1016/0304-4149(94)00044-T"
+    location: "Stochastic Processes and their Applications 55 (1995), 211–226"
+    relationship: background
+    note: "Classical precedent for the inverse range process and switching law."
+  - title: "Range of Brownian Motion with Drift"
+    authors: ["Étienne Tanré", "Pierre Vallois"]
+    type: paper
+    id: "https://doi.org/10.1007/s10959-006-0012-7"
+    location: "Journal of Theoretical Probability 19 (2006), 45–69"
+    relationship: background
+    note: "Related Brownian range decompositions. The compared result has zero drift."
+
+related_formalizations:
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitSwitchBrownian.lean"
+    relationship: adapts
+    note: >-
+      The original Lean 4.28.0 proof contains Process.turn_law,
+      Process.fair_endpoint and Process.double. This project includes
+      the substantive proofs ported to Lean 4.37.1 and states the
+      assertion independently of the implementation in Challenge.
+
+status:
+  scope: >-
+    A continuous adapted real process starts at zero and has centered
+    Gaussian increments of the elapsed-time variance, independent of the
+    filtration at the earlier deterministic time. Counts have versions
+    known at the upper range d. On a single event of probability one
+    they count the finitely many actual turns for every 0 < c < d.
+    The project assumes the process on a probability space. It does
+    not construct canonical Wiener measure or establish a scaling
+    limit for molecular schedules.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: BrownianRange.switching
+      file: Solution.lean
+      comparator_config: brownian-switching.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["ChatGPT Astra"]
+      framework: "ChatGPT"
+      tool_setup: "Mathematical exploration, proofs, Lean formalization and manuscript preparation with collaborating agents."
+      prompting_notes: "Investigate the molecular information transition and derive Brownian switching from process assumptions."
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Port of the proof dependencies, independent Challenge, comparison setup and internal review."
+      prompting_notes: "Begin with the Brownian construction and check the hypotheses and conclusions against the papers."
+  spend_usd: "not tracked"
+  notes: >-
+    Michael J Reale directed this work at Graviterra. ChatGPT Astra
+    and collaborating AI agents developed the arguments, drafted the
+    manuscripts and wrote the Lean proofs. ChatGPT Astra is the AI credit
+    on the cited papers.
+
+fidelity:
+  divergences: >-
+    The upper and lower marks are coded by 1 and 0 in Lean, replacing
+    the supplement's 1 and −1. At a first attainment the mark is
+    incoming, so a change at c belongs to [c,d) and a change at d
+    is excluded. The molecular papers also use the outgoing convention
+    for the limiting slope. Lean uses continuous paths for every sample
+    and allows extension to negative times, though only nonnegative
+    times enter the range. The comparison covers the named Brownian
+    theorem alone and makes no claim of priority for the switching law.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    AI agents inspected the source statement and the proof dependencies.
+    The earlier Lean 4.28.0 sources underwent local kernel replay.
+    No independent human review or external approval is claimed.
