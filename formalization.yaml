@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Optimal prediction of three Brownian times from the largest turns of the range"
+  description: >-
+    Stop a standard Brownian path at a fixed positive range. Record
+    which endpoint it reached and the ranges at which the growing
+    endpoint switched. Squared turn ranges determine the optimal
+    mean-square forecasts of the completion time, the earlier extremum
+    time and the first time of the maximum. With all turns, the fractions
+    of variance saved are 1/3, 5/7 and 5/8. With only the n largest turns
+    and the terminal mark, each gap from those limiting fractions
+    shrinks by a factor of five for each additional turn. The formulas
+    include n = 0.
+  authors: ["Michael J Reale"]
+  responsible_maintainers: ["Michael J Reale"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60J65", "60G25", "60G40"]
+
+sources:
+  - title: "From Brownian turns to information profiles"
+    authors: ["Michael J Reale", "ChatGPT Astra"]
+    type: paper
+    id: "https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/switch-proofs.pdf"
+    location: "Graviterra proof supplement, 22 December 2026, Section 6, Theorem 6.1"
+    relationship: formalizes
+    note: "The full and finite lists of turns give the forecasts and fractions of variance saved in the table."
+  - title: "Brownian switching in split Langevin dynamics"
+    authors: ["Michael J Reale", "ChatGPT Astra"]
+    type: paper
+    id: "https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/brownian-switching.pdf"
+    location: "Graviterra companion preprint, 22 December 2026, Theorem 6.5 and the finite-retention extension"
+    relationship: adapts
+    note: >-
+      The paper also expresses the predictors through the entire curve
+      of upper endpoints. The port uses the ordered turns and terminal mark.
+      The manuscripts and the earlier Lean proof were prepared together.
+  - title: "Decomposing the Brownian path via the range process"
+    authors: ["Pierre Vallois"]
+    type: paper
+    id: "https://doi.org/10.1016/0304-4149(94)00044-T"
+    location: "Stochastic Processes and their Applications 55 (1995), 211–226"
+    relationship: background
+    note: "Classical precedent for the inverse range process and switching law."
+  - title: "Range of Brownian Motion with Drift"
+    authors: ["Étienne Tanré", "Pierre Vallois"]
+    type: paper
+    id: "https://doi.org/10.1007/s10959-006-0012-7"
+    location: "Journal of Theoretical Probability 19 (2006), 45–69"
+    relationship: background
+    note: "Related Brownian range decompositions. The compared result has zero drift."
+
+related_formalizations:
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitSwitchForecast.lean"
+    relationship: adapts
+    note: "Process.switch_forecasts gives the three optimal forecasts using every turn and the final mark."
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitExtremaRank.lean"
+    relationship: adapts
+    note: "Process.rank_forecasts proves optimality when only the n largest turns and final mark are retained."
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitSwitchRank.lean"
+    relationship: adapts
+    note: "Process.rank_gain gives the exact risk reductions. This project ports the substantive proofs to Lean 4.37.1."
+
+status:
+  scope: >-
+    A continuous adapted real process starts at zero. Its centered
+    Gaussian increments have variance equal to the elapsed time and
+    are independent of the filtration at the earlier deterministic time.
+    For fixed terminal range C > 0 the proof supplies a measurable
+    enumeration of the switch levels below C in descending order.
+    Almost surely the sum of their squares is finite. The proof gives
+    the target second moments and proves least-squares optimality
+    against all square-integrable competitors strongly measurable
+    with respect to the retained information. The terminal mark is
+    retained even when no turns are observed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: BrownianPrediction.forecasts
+      file: Solution.lean
+      comparator_config: brownian-prediction.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["ChatGPT Astra"]
+      framework: "ChatGPT"
+      tool_setup: "Mathematical exploration, proofs, Lean formalization and manuscript preparation with collaborating agents."
+      prompting_notes: "Determine which Brownian times can be predicted from the observed turns."
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Port of the proof dependencies, independent Challenge, comparison setup and internal review."
+      prompting_notes: "Verify the observation fields and the gains including zero retained turns."
+  spend_usd: "not tracked"
+  notes: >-
+    Michael J Reale directed this work at Graviterra. ChatGPT Astra
+    and collaborating AI agents developed the arguments, drafted the
+    manuscripts and wrote the Lean proofs. ChatGPT Astra is the AI credit
+    on the cited papers.
+
+fidelity:
+  divergences: >-
+    The observation consists of the switch ranges strictly below C
+    and the terminal endpoint. The compared theorem does not separately
+    identify this information with the full upper-endpoint curve.
+    These are retrospective forecasts at completion under zero drift.
+    They do not establish a stopping rule, a drift extension or any
+    transfer of prediction risk to finite molecular trajectories.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    AI agents inspected the source statement and the proof dependencies.
+    The earlier Lean 4.28.0 sources underwent local kernel replay.
+    No independent human review or external approval is claimed.
