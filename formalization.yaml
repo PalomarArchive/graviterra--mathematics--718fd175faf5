@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Sharp number of information readings for a split Langevin clock"
+  description: >-
+    A scalar split Langevin clock of known finite length N has two
+    positive scaled coefficients per step. An exact reading evaluates
+    the information recursion at one positive displacement variance.
+    Any 2N−1 distinct variances determine both coefficients of each
+    step before the last and exactly the sum of the last pair. The
+    reading map has a nonsingular derivative at every such clock.
+    At any clock, a transcript using fewer distinct variances has a
+    second realization with different identifiable parameters, even
+    for deterministic adaptive queries. A related infinite-clock
+    result gives a transcript insensitive to all changes beyond a
+    finite prefix.
+  authors: ["Michael J Reale"]
+  responsible_maintainers: ["Michael J Reale"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.ST", "math.CA"]
+  msc2020: ["62B15", "41A20"]
+
+sources:
+  - title: "Brownian switching in split Langevin dynamics"
+    authors: ["Michael J Reale", "ChatGPT Astra"]
+    type: paper
+    id: "https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/brownian-switching.pdf"
+    location: "Graviterra companion preprint, 22 December 2026, Theorem 5.3 and the ensuing infinite-clock discussion"
+    relationship: adapts
+    note: >-
+      Sharp number of readings for a continuously varying clock. The
+      manuscript and earlier Lean proof were prepared together.
+
+related_formalizations:
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitAnalyticCount.lean"
+    relationship: adapts
+    note: "Theorem samples identifies the observable parameters from 2N−1 distinct positive variances."
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitAnalyticCountLayout.lean"
+    relationship: adapts
+    note: "Layout.nonsingular and layout_exists give invertibility and the existence of parameter charts."
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitAnalyticCountAdaptive.lean"
+    relationship: adapts
+    note: "Theorems fewer and Strategy.adaptive construct an indistinguishable finite clock."
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitAnalyticCountCylinder.lean"
+    relationship: adapts
+    note: >-
+      Strategy.cylinder extends an arbitrary prefix to one fixing the
+      entire transcript for a well-founded tree. The final clause in
+      this project also treats a policy required to terminate only on
+      realizable clocks, using a new construction in Solution.lean.
+
+status:
+  scope: >-
+    Positive coefficients, fixed known finite length N ≥ 1 and
+    exact real-valued readings at strictly positive variances.
+    Lower bounds count distinct queries and preserve any common
+    strict upper bound on the second coefficients. For an infinite
+    clock the reading is the supremum of the finite-prefix readings.
+    Even if all second coefficients are prescribed, every deterministic
+    policy terminating on each such clock has a stopped transcript
+    shared by all extensions of some finite prefix.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: InverseReadings.sharp_count
+      file: Solution.lean
+      comparator_config: inverse-readings.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["ChatGPT Astra"]
+      framework: "ChatGPT"
+      tool_setup: "Mathematical exploration, proofs, Lean formalization and manuscript preparation with collaborating agents."
+      prompting_notes: "Determine the exact number of information readings needed to identify a hidden split clock."
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Port, extension of the proof, independent statement, comparison setup and internal review."
+      prompting_notes: "Verify the adaptive lower bound and remove any assumption of termination on impossible answer sequences."
+  spend_usd: "not tracked"
+  notes: >-
+    Michael J Reale directed this work at Graviterra. ChatGPT Astra
+    and collaborating AI agents developed the mathematical arguments,
+    drafted the manuscripts and wrote the Lean proofs. The new policy
+    proof in Lean 4.37.1 constructs a single infinite clock by fixing
+    the next pair at the critical ratio for each successive query.
+
+fidelity:
+  divergences: >-
+    The theorem starts from the deterministic information recursion.
+    Deriving it from the stochastic experiment and measuring it from
+    data lie outside this statement. The nonsingular derivatives are
+    evaluated in logarithmic coordinates around every clock. Scaling
+    both entries of the last pair together varies its sum while fixing
+    its ratio. The finite lower bound covers arbitrary short panels and
+    well-founded adaptive trees. For infinite clocks, the final clause
+    quantifies over functions on finite histories. Termination is required
+    only for clocks with the prescribed positive second coefficients.
+    Histories list the most recent query and answer first.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    AI agents inspected the statement and the earlier proof dependencies.
+    The original Lean 4.28.0 modules underwent local kernel replay.
+    No independent human review or external approval is claimed.
