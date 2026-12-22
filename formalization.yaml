@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Two noise levels in split Langevin dynamics and two stopped Brownian maxima"
+  description: >-
+    In a scalar split Langevin experiment, the log drift ratios form
+    a revealed sequence of bounded independent identically distributed
+    variables of mean zero and positive variance. Compare the Fisher
+    information about the normalized launch velocity at displacement
+    amplitudes exp(−L) and exp(−cL), with c > 1. Divide the respective
+    logarithms of the information by 2L and 2cL. Their joint upper-tail
+    probabilities tend to those of two maxima of one standard Brownian
+    path, first at range 1, then at range c with the maximum divided
+    by c. The result holds for an infinite record and for a common
+    deterministic horizon n(L) with n(L)/L² tending to infinity.
+  authors: ["Michael J Reale"]
+  responsible_maintainers: ["Michael J Reale"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "math.ST"]
+  msc2020: ["60G50", "60J65", "62B15"]
+
+sources:
+  - title: "A statistical phase transition in split Langevin molecular dynamics"
+    authors: ["Michael J Reale", "ChatGPT Astra"]
+    type: paper
+    id: "https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/launch-transition.pdf"
+    location: "Graviterra preprint, 22 December 2026, Theorems 2.1, 3.3 and 3.4"
+    relationship: adapts
+    note: >-
+      Theorem 3.3 gives the joint two-scale law. The formal result
+      expresses the limit through the two Brownian maxima that appear
+      in the process description of Theorem 3.4. The preprint and
+      earlier Lean development were prepared together.
+  - title: "Brownian switching in split Langevin dynamics"
+    authors: ["Michael J Reale", "ChatGPT Astra"]
+    type: paper
+    id: "https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/brownian-switching.pdf"
+    location: "Graviterra companion preprint, 22 December 2026, Sections 3–4"
+    relationship: background
+    note: "Applications of the range clock to stopping and marginal information."
+  - title: "Scaling of the Lyapunov exponent at a balanced hyperbolic critical point"
+    authors: ["Joris De Moor", "Christian Sadel", "Hermann Schulz-Baldes"]
+    type: paper
+    id: "https://doi.org/10.1007/s00023-025-01594-8"
+    location: "Theorem 3, also arXiv:2411.11063"
+    relationship: background
+    note: "A one-level precedent in a stationary random-matrix model, discussed in the preprint."
+
+related_formalizations:
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitTransition.lean"
+    relationship: adapts
+    note: "The earlier Lean scalar score reduction identifies fixed-schedule information with the precision recursion."
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitExitMixture.lean"
+    relationship: adapts
+    note: "Theorem two_scale_exponents gives both upper-tail limits as one mixture integral."
+  - id: "https://github.com/graviterra/stereolib/blob/b07523e25eaaca5d3cca68673edb00c08d210e75/TetraStereo/Engine/RingRotorSplitWienerJoint.lean"
+    relationship: adapts
+    note: "Theorem Process.joint_mixture identifies the same integral with the Brownian upper tail."
+
+status:
+  scope: >-
+    The statistic is the integrated squared log-likelihood derivative
+    for the observed positions with known starting position, known
+    Borel velocity kicks, nonnegative thermostat multiplier and positive
+    bath scale. Its infinite-horizon value is the supremum over finite
+    records. Both scales use the same schedule and horizon. The outer
+    probability is over schedules. A separate probability space supplies
+    a continuous adapted Brownian process starting at zero with Gaussian
+    increments independent of the earlier filtration.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: LangevinScale.two_scale
+      file: Solution.lean
+      comparator_config: langevin-two-scale.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["ChatGPT Astra"]
+      framework: "ChatGPT"
+      tool_setup: "Mathematical exploration, proofs, Lean formalization and manuscript preparation with collaborating agents."
+      prompting_notes: "Investigate the molecular information transition and its relation to the Brownian range clock."
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Port and composition of the proofs, independent statement, comparison setup and internal review."
+      prompting_notes: "Connect the physical information variable to the two stopped maxima and audit the hypotheses."
+  spend_usd: "not tracked"
+  notes: >-
+    Michael J Reale directed this work at Graviterra. ChatGPT Astra
+    and collaborating AI agents developed the mathematical arguments,
+    drafted the manuscripts and wrote the Lean proofs. The port brings
+    the three earlier Lean 4.28.0 results together in one Lean 4.37.1 theorem.
+
+fidelity:
+  divergences: >-
+    The theorem compares strict upper-tail probabilities at thresholds
+    x and y in [0,1]. It does not state weak convergence in a measure
+    topology or a conditional probability kernel as a separate conclusion.
+    The Brownian path and the schedule need no coupling. The second
+    drift length may depend on the revealed schedule, covering the
+    fixed total length used in the paper. The thermostat multiplier
+    is common to all schedules. The other scheme data need no joint
+    measurability in the schedule index because the fixed-schedule
+    information reduces pointwise to a measurable function of the
+    log ratios. No convergence of the whole response process, derivatives,
+    switch locations or stopping rules is asserted here.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    AI agents inspected the statement and the earlier proof dependencies.
+    The original Lean 4.28.0 modules underwent local kernel replay.
+    No independent human review or external approval is claimed.
