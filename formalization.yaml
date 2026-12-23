@@ -1,0 +1,145 @@
+version: "v0.4"
+project:
+  name: "The exact integer delay under pairwise exclusions"
+  description: >-
+    Assign a nonnegative integer weight to every pair of rows. A probe scores
+    at most one per row and can be positive in at most one row. No word of
+    length at most one plus a pair's weight may give both rows positive
+    totals. Repetitions are allowed. We prove that the minimum length of a
+    word giving strictly positive totals in every row, over all finite real
+    score tables satisfying these tests, equals the minimum total weight of
+    increasing paths over vertex orders. Edge weights multiply and singletons
+    count once. An ordered table attains unit scores. We prove the corresponding
+    result on finite probability simplices, a bound for residual demands, and
+    an extension to independent integer prices and thresholds. For common
+    pair weight h minus one the answer is the sum of the first n powers of h.
+  authors: ["Michael J Reale"]
+  responsible_maintainers: ["Michael J Reale"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["05C38", "52A40", "05C20"]
+
+sources:
+  - title: "The exact integer delay under pairwise exclusions"
+    type: paper
+    authors: ["Michael J Reale"]
+    contributors:
+      - name: "ChatGPT Astra (AI)"
+        role: "AI collaborator credited on the research edition"
+    id: "Graviterra preprint, 23 December 2026, TeX SHA-256 780900cbe2535f4161c71e969032e98f572cab786e92db67cd7c2d7ca1581c79"
+    location: "Section 1 and Theorem 1, Theorem 2, Corollary 6, Section 7"
+    relationship: formalizes
+    note: "The proof and manuscript were developed together. The hash identifies main.tex of the pdfLaTeX edition."
+  - title: "Weighted paths, joint margins and integer delay"
+    type: paper
+    authors: ["Michael J Reale"]
+    id: "https://github.com/graviterra/mathematics/blob/340eb06d84a75202bb7d98f8c9bbce17e10fc7d3/preprints/reconstruction/2026-12-22/delay/article.pdf"
+    relationship: adapts
+    location: "The ordered construction, the unrestricted integer question and the price reduction"
+    note: "This earlier study provides the setup and the reduction. It leaves the general integer equality open."
+
+related_formalizations:
+  - id: "https://github.com/graviterra/mathematics/tree/0f6ecbfe7dde8c6d9e5418bddc6a0913eb4c493d"
+    relationship: builds-on
+    note: "Earlier graph and path development, with special cases and reductions of the unrestricted question."
+  - id: "urn:sha256:a97d3c7486c5e6abab9a8627fd19278153b80759ded0c47fd5eb1c077bfd582f"
+    relationship: adapts
+    note: "The 32-module Graviterra delay-resolution.zip in Lean 4.28.0. The present Lean 4.37.1 port also makes the active order, empirical form and constant-weight case explicit."
+
+status:
+  scope: >-
+    Finite undirected natural weights with zero diagonal, finite real tables,
+    repetitions and strict victory. Independent integer prices and thresholds.
+    Empirical attainment and necessity for nonempty row families. Includes the
+    constant-weight formula and three-row example.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Replication.GraphMargin.integerDelay_eq_pathMinimum
+      file: TetraStereo/Replication/DelayEquality.lean
+      comparator_config: comparator-integer-delay.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: Replication.GraphMargin.unrestricted_delay
+      file: TetraStereo/Replication/DelayEquality.lean
+      comparator_config: comparator-integer-delay.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: Replication.GraphMargin.unrestricted_order_lower
+      file: TetraStereo/Replication/DelayEquality.lean
+      comparator_config: comparator-integer-delay.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: Replication.GraphMargin.unrestricted_priced_lower
+      file: TetraStereo/Replication/DelayEquality.lean
+      comparator_config: comparator-integer-delay.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: Replication.GraphMargin.demand_order
+      file: TetraStereo/Replication/Demand.lean
+      comparator_config: comparator-integer-delay.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: Replication.GraphMargin.constant_delay
+      file: TetraStereo/Replication/Constant.lean
+      comparator_config: comparator-integer-delay.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: Replication.GraphMargin.constant_delay_three
+      file: TetraStereo/Replication/Constant.lean
+      comparator_config: comparator-integer-delay.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: Replication.GraphMargin.empirical_delay
+      file: TetraStereo/Replication/Empirical.lean
+      comparator_config: comparator-integer-delay.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["ChatGPT Astra"]
+      framework: "ChatGPT"
+      tool_setup: "Mathematical exploration, formalization, comparison with related literature and writing."
+      prompting_notes: "Michael J Reale directed the investigation of unrestricted integer delay at Graviterra."
+    - method: agent
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: "Proof development, Lean port, manuscript, statement comparison, agent review and kernel checks."
+      prompting_notes: "Explore independent routes, formalize all mathematical results, and check their proofs."
+  notes: >-
+    The text is primarily AI-generated. Michael J Reale directed the research
+    and reports checking and understanding the full manuscript. AI systems
+    developed the arguments, wrote Lean proofs and prepared the submission.
+
+fidelity:
+  divergences: >-
+    An order is an injective natural ranking. The minimum uses finite probe
+    types in the row universe. The companion comparison permits arbitrary
+    universes. Empty rows have integer delay zero. The empirical formulation
+    requires at least one row and positive sample sizes. In the demand theorem
+    the ranking extends to all rows and the recurrence uses only active rows.
+    A positive demand is encoded by one plus its natural threshold. Paths are
+    defined by their recurrence. No literature, historical priority or
+    unrestricted hypergraph matching claim is certified.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    A separate AI review compared the eight statements to their proofs and
+    the paper. Local Comparator and three kernel checks passed. The six local
+    proof modules and Solution also passed leanchecker. No independent human
+    peer review is claimed.

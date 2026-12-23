@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Replication.GraphMargin.integerDelay_eq_pathMinimum",
+    "Replication.GraphMargin.unrestricted_delay",
+    "Replication.GraphMargin.unrestricted_order_lower",
+    "Replication.GraphMargin.unrestricted_priced_lower",
+    "Replication.GraphMargin.demand_order",
+    "Replication.GraphMargin.constant_delay",
+    "Replication.GraphMargin.constant_delay_three",
+    "Replication.GraphMargin.empirical_delay"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,20 @@
+name: Exact integer delay verification
+on:
+  push:
+    branches:
+      - codex/palomar-integer-delay
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: da3848c7ad9afbcc0b500209447885d2578bd38a
+      request_id: delaycheck01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-integer-delay.json","authorization_relationship":"I am a responsible author or maintainer"}'

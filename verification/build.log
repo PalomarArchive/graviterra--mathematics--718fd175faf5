@@ -1,0 +1,46 @@
+Running as unit: run-p1183429-i1173477.scope; invocation ID: b86acb01618d461d81d964e55fc33563
+6442450944
+0
+Wed Dec 23 15:32:21 UTC 2026
+bounded Lean build: exact topological plan contains 6 modules
+bounded Lean build: dependency selection contains 6 modules
+bounded Lean build: [1/6] cached TetraStereo/Replication/Graph.lean
+bounded Lean build: [2/6] cached TetraStereo/Replication/Bounds.lean
+bounded Lean build: [3/6] cached TetraStereo/Replication/DelayEquality.lean
+bounded Lean build: [4/6] cached TetraStereo/Replication/Constant.lean
+bounded Lean build: [5/6] cached TetraStereo/Replication/Demand.lean
+bounded Lean build: [6/6] cached TetraStereo/Replication/Empirical.lean
+bounded Lean build: completed [6/6] modules
+
+real	0m0.093s
+user	0m0.079s
+sys	0m0.014s
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429  /lean-4.37.1/bin/lake
+d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490  /lean-4.37.1/bin/lean
+437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0  /lean-4.37.1/bin/leanchecker
+4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542  /lean-4.37.1/bin/leanexport
+ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de  /lean-4.37.1/bin/con-ron
+5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe  /lean-4.37.1/bin/nanoda_bin
+Wed Dec 23 15:32:21 UTC 2026
+
+real	0m19.715s
+user	0m2.241s
+sys	0m0.176s
+60d0528de740a41fb619fb7dfbc9b54c57648f991a87e38be4ae7e69ad066fc7  original-local-report.json
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+     {"stdout": "con-ron: accepted 10985 declarations (--verified)\n",
+    "judgement": "success"},
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+   "judgement": "success"},
+   "judgement": "success"}},
+ "judgement": "accepted"}
+PASS
+1336430592
+0
+Wed Dec 23 15:32:41 UTC 2026
